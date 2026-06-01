@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ParkingSystem.Data;
 using ParkingSystem.ViewModels;
@@ -71,7 +71,9 @@ namespace ParkingSystem.Controllers
                 });
             }
 
+            // model.Areas = _context.ParkingAreas.ToList();
             model.Areas = _context.ParkingAreas.ToList();
+
 
             if (model.DurationHours <= 0)
             {

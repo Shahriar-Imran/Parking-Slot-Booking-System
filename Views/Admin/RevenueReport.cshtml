@@ -183,11 +183,11 @@
             var element = document.getElementById('report-content');
             
             var opt = {
-              margin:       [0.5, 0, 0.5, 0], // top, left, bottom, right margins
-              filename:     '@Model.PeriodType-Revenue-Report.pdf',
-              image:        { type: 'jpeg', quality: 0.98 },
-              html2canvas:  { scale: 2, useCORS: true },
-              jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+                margin:       [0.5, 0, 0.5, 0], // top, left, bottom, right margins
+                filename:     '@Model.PeriodType-Revenue-Report.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
             };
 
             // Generate and save PDF, then close the tab

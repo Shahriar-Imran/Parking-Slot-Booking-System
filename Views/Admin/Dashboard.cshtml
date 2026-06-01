@@ -193,3 +193,59 @@
         box-shadow: 0 .5rem 1rem rgba(0,0,0,.10)!important;
     }
 </style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var startInput = document.getElementById("startDate");
+        var endInput = document.getElementById("endDate");
+
+        if (!startInput || !endInput) {
+            return;
+        }
+
+        var today = new Date().toISOString().split('T')[0];
+        startInput.max = today;
+        endInput.max = today;
+
+        function updateEndDateMin() {
+            if (startInput.value) {
+                endInput.min = startInput.value;
+                if (endInput.value && endInput.value < startInput.value) {
+                    endInput.value = startInput.value;
+                }
+            } else {
+                endInput.removeAttribute("min");
+            }
+        }
+
+        function enforceMaxDates() {
+            if (startInput.value && startInput.value > today) {
+                startInput.value = today;
+            }
+            if (endInput.value && endInput.value > today) {
+                endInput.value = today;
+            }
+        }
+
+        startInput.addEventListener("change", function () {
+            enforceMaxDates();
+            updateEndDateMin();
+        });
+        endInput.addEventListener("change", enforceMaxDates);
+        enforceMaxDates();
+        updateEndDateMin();
+
+        var form = startInput.closest("form");
+        if (!form) {
+            return;
+        }
+
+        form.addEventListener("submit", function (event) {
+            if (startInput.value && endInput.value && endInput.value < startInput.value) {
+                event.preventDefault();
+                alert("End date cannot be earlier than start date.");
+                endInput.focus();
+            }
+        });
+    });
+</script>

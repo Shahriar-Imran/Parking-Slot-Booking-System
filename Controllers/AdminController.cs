@@ -41,8 +41,8 @@ namespace ParkingSystem.Controllers
 
                 // 🔥 FIXED MATHEMATICAL NULL COERCION
                 TotalRevenue = _context.Bookings.Sum(b => b.TotalAmount)
-                             - _context.Bookings.Where(b => b.RefundStatus == "Success" || (b.IsCancelled && b.RefundAmount > 0))
-                                               .Sum(b => b.RefundAmount ?? b.RefundPreview ?? 0),
+                            - _context.Bookings.Where(b => b.RefundStatus == "Success" || (b.IsCancelled && b.RefundAmount > 0))
+                                            .Sum(b => b.RefundAmount ?? b.RefundPreview ?? 0),
                 
                 RecentBookings = _context.Bookings
                                     .Include(b => b.User)
@@ -100,6 +100,9 @@ namespace ParkingSystem.Controllers
         {
             var slots = _context.ParkingSlots
                                 .Include(s => s.ParkingArea)
+                                .OrderBy(s => s.ParkingArea.BlockNumber)
+                                .ThenBy(s => s.ParkingArea.VehicleType.ToString())
+                                .ThenBy(s => s.SlotNumber)
                                 .ToList();
 
             return View(slots);
@@ -120,7 +123,7 @@ namespace ParkingSystem.Controllers
         public async Task<IActionResult> CreateArea(ParkingArea area)
         {
             // Trim first
-            area.BlockNumber = area.BlockNumber?.Trim();
+            area.BlockNumber = area.BlockNumber?.Trim().ToUpper();
 
             // Validate empty
             if (string.IsNullOrEmpty(area.BlockNumber))
@@ -131,12 +134,12 @@ namespace ParkingSystem.Controllers
 
             // Check duplicate
             bool exists = _context.ParkingAreas
-                .Any(a => a.BlockNumber == area.BlockNumber &&
-                          a.VehicleType == area.VehicleType);
+                .Any(a => a.BlockNumber.ToUpper() == area.BlockNumber.ToUpper() &&
+                        a.VehicleType == area.VehicleType);
 
             if (exists)
             {
-                ModelState.AddModelError("", "This area already exists!");
+                ViewBag.ErrorMessage = "This area already exists!";
                 return View(area);
             }
 
@@ -150,7 +153,7 @@ namespace ParkingSystem.Controllers
         }
 
         // =======================
-        //  EDIT AREA VIEW
+        //  GET: EDIT AREA 
         // =======================
         public IActionResult EditArea(int id)
         {
@@ -163,12 +166,12 @@ namespace ParkingSystem.Controllers
         }
 
         // =======================
-        //  POST: EDIT AREA VIEW
+        //  POST: EDIT AREA
         // =======================
         [HttpPost]
         public async Task<IActionResult> EditArea(ParkingArea area)
         {
-            area.BlockNumber = area.BlockNumber?.Trim();
+            area.BlockNumber = area.BlockNumber?.Trim().ToUpper();
 
             if (string.IsNullOrEmpty(area.BlockNumber))
             {
@@ -179,8 +182,8 @@ namespace ParkingSystem.Controllers
             // 🔥 Duplicate check
             var exists = _context.ParkingAreas
                 .Any(a => a.AreaId != area.AreaId &&
-                          a.BlockNumber == area.BlockNumber &&
-                          a.VehicleType == area.VehicleType);
+                        a.BlockNumber.ToUpper() == area.BlockNumber.ToUpper() &&
+                        a.VehicleType == area.VehicleType);
 
             if (exists)
             {

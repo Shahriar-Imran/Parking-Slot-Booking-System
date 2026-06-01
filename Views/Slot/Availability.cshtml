@@ -26,24 +26,24 @@
                         <div class="col-md-5">
                             <label>Select Date & Time</label>
                             <input id="dateInput"
-                                   name="Date"
-                                   type="datetime-local"
-                                   class="form-control"
-                                   value="@Model.Date.ToString("yyyy-MM-ddTHH:mm")"
-                                   min="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")"
-                                   step="60"
-                                   required />
+                                name="Date"
+                                type="datetime-local"
+                                class="form-control"
+                                value="@Model.Date.ToString("yyyy-MM-ddTHH:mm")"
+                                min="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")"
+                                step="60"
+                                required />
                         </div>
 
                         <div class="col-md-4">
                             <label>Duration (Hours)</label>
                             <input id="durationInput"
-                                   name="DurationHours"
-                                   type="number"
-                                   class="form-control"
-                                   value="@Model.DurationHours"
-                                   min="1"
-                                   required />
+                                name="DurationHours"
+                                type="number"
+                                class="form-control"
+                                value="@Model.DurationHours"
+                                min="1"
+                                required />
                         </div>
 
                         <div class="col-md-3 d-flex align-items-end">
@@ -94,7 +94,7 @@
                         <div class="slot-container mb-4 outline-none border border-light">
                             <!-- DROPDOWN HEADER -->
                             <div class="block-header d-flex justify-content-between align-items-center shadow-sm"
-                                 onclick="toggleBlock('block-@area.BlockNumber-@area.VehicleType')">
+                                onclick="toggleBlock('block-@area.BlockNumber-@area.VehicleType')">
 
                                 <div class="d-flex align-items-center gap-3">
                                     <h5 class="mb-0 fw-bold" style="color: var(--primary-color);">Block @area.BlockNumber</h5>
@@ -103,8 +103,8 @@
                                 </div>
 
                                 <span class="badge rounded-pill px-3 py-2 text-white shadow-sm"
-                                      style="background: linear-gradient(135deg, var(--secondary-color), #00d4ff);"
-                                      id="count-@area.BlockNumber-@area.VehicleType">
+                                    style="background: linear-gradient(135deg, var(--secondary-color), #00d4ff);"
+                                    id="count-@area.BlockNumber-@area.VehicleType">
                                     Available: @group.Count(s => !(ViewBag.BookedSlots as List<int>).Contains(s.SlotId))
                                 </span>
                             </div>
