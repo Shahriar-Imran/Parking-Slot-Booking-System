@@ -63,6 +63,19 @@ namespace ParkingSystem.Controllers
             return View(users);
         }
 
+        // =============================
+        // VIEW USER PROFILE (ADMIN)
+        // =============================
+        public async Task<IActionResult> UserProfile(string id)
+        {
+            var user = await _userManager.FindByIdAsync(id);
+
+            if (user == null)
+                return NotFound();
+
+            return View(user);
+        }
+
         // =========================
         // MAKE USER ADMIN
         // =========================
@@ -93,19 +106,76 @@ namespace ParkingSystem.Controllers
             return RedirectToAction("Users");
         }
 
-        // =========================
-        // MANAGE SLOTS VIEW
-        // =========================
-        public IActionResult Slots()
+        // =============================
+        // REMOVE USER FROM ADMIN ROLE
+        // =============================
+        [HttpPost]
+        public async Task<IActionResult> RemoveAdmin(string userId)
         {
-            var slots = _context.ParkingSlots
-                                .Include(s => s.ParkingArea)
-                                .OrderBy(s => s.ParkingArea.BlockNumber)
-                                .ThenBy(s => s.ParkingArea.VehicleType.ToString())
-                                .ThenBy(s => s.SlotNumber)
-                                .ToList();
+            var currentUser = await _userManager.GetUserAsync(User);
 
-            return View(slots);
+            if (currentUser.Email != "admin@gmail.com")
+                return RedirectToAction("Users");
+
+            var user = await _userManager.FindByIdAsync(userId);
+
+            if (user != null)
+            {
+                await _userManager.RemoveFromRoleAsync(user, "Admin");
+            }
+
+            return RedirectToAction("Users");
+        }
+
+        // =======================
+        // DELETE USER
+        // =======================
+        [HttpPost]
+        public async Task<IActionResult> DeleteUser(string userId)
+        {
+            var currentUser = await _userManager.GetUserAsync(User);
+            var user = await _userManager.FindByIdAsync(userId);
+
+            if (user == null)
+                return RedirectToAction("Users");
+
+            // ❌ Prevent deleting main admin
+            if (user.Email == MAIN_ADMIN_EMAIL)
+            {
+                TempData["Error"] = "Main admin cannot be deleted!";
+                return RedirectToAction("Users");
+            }
+
+            var isTargetAdmin = await _userManager.IsInRoleAsync(user, "Admin");
+            var isCurrentMainAdmin = currentUser.Email == MAIN_ADMIN_EMAIL;
+
+            // ❌ Only main admin can delete admins
+            if (isTargetAdmin && !isCurrentMainAdmin)
+            {
+                TempData["Error"] = "Only main admin can delete admin users!";
+                return RedirectToAction("Users");
+            }
+
+            // ❌ Prevent self delete
+            if (user.Id == currentUser.Id)
+            {
+                TempData["Error"] = "You cannot delete yourself!";
+                return RedirectToAction("Users");
+            }
+
+            await _userManager.DeleteAsync(user);
+
+            TempData["Success"] = "User deleted successfully";
+            return RedirectToAction("Users");
+        }
+
+        // =========================
+        // MANAGE AREAS VIEW
+        // =========================
+        public IActionResult Areas()
+        {
+            var areas = _context.ParkingAreas.ToList();
+            return View(areas);
         }
 
         // =======================
@@ -198,14 +268,7 @@ namespace ParkingSystem.Controllers
             return RedirectToAction("Areas");
         }
 
-        // =======================
-        //  VIEW AREAS
-        // =======================
-        public IActionResult Areas()
-        {
-            var areas = _context.ParkingAreas.ToList();
-            return View(areas);
-        }
+        
 
         // =======================
         // DELETE AREA
@@ -223,8 +286,23 @@ namespace ParkingSystem.Controllers
             return RedirectToAction("Areas");
         }
 
+        // =========================
+        // MANAGE SLOTS VIEW
+        // =========================
+        public IActionResult Slots()
+        {
+            var slots = _context.ParkingSlots
+                                .Include(s => s.ParkingArea)
+                                .OrderBy(s => s.ParkingArea.BlockNumber)
+                                .ThenBy(s => s.ParkingArea.VehicleType.ToString())
+                                .ThenBy(s => s.SlotNumber)
+                                .ToList();
+
+            return View(slots);
+        }
+
         // =======================
-        // CREATE SLOT
+        // GET: CREATE SLOT
         // =======================
         public IActionResult CreateSlot()
         {
@@ -299,47 +377,7 @@ namespace ParkingSystem.Controllers
             return RedirectToAction("Slots");
         }
 
-        // =======================
-        // DELETE USER
-        // =======================
-        [HttpPost]
-        public async Task<IActionResult> DeleteUser(string userId)
-        {
-            var currentUser = await _userManager.GetUserAsync(User);
-            var user = await _userManager.FindByIdAsync(userId);
-
-            if (user == null)
-                return RedirectToAction("Users");
-
-            // ❌ Prevent deleting main admin
-            if (user.Email == MAIN_ADMIN_EMAIL)
-            {
-                TempData["Error"] = "Main admin cannot be deleted!";
-                return RedirectToAction("Users");
-            }
-
-            var isTargetAdmin = await _userManager.IsInRoleAsync(user, "Admin");
-            var isCurrentMainAdmin = currentUser.Email == MAIN_ADMIN_EMAIL;
-
-            // ❌ Only main admin can delete admins
-            if (isTargetAdmin && !isCurrentMainAdmin)
-            {
-                TempData["Error"] = "Only main admin can delete admin users!";
-                return RedirectToAction("Users");
-            }
-
-            // ❌ Prevent self delete
-            if (user.Id == currentUser.Id)
-            {
-                TempData["Error"] = "You cannot delete yourself!";
-                return RedirectToAction("Users");
-            }
-
-            await _userManager.DeleteAsync(user);
-
-            TempData["Success"] = "User deleted successfully";
-            return RedirectToAction("Users");
-        }
+        
 
 
         // =============================
@@ -482,39 +520,7 @@ namespace ParkingSystem.Controllers
             await smtp.SendMailAsync(mail);
         }
 
-        // =============================
-        // VIEW USER PROFILE (ADMIN)
-        // =============================
-        public async Task<IActionResult> UserProfile(string id)
-        {
-            var user = await _userManager.FindByIdAsync(id);
-
-            if (user == null)
-                return NotFound();
-
-            return View(user);
-        }
-
-        // =============================
-        // REMOVE USER FROM ADMIN ROLE
-        // =============================
-        [HttpPost]
-        public async Task<IActionResult> RemoveAdmin(string userId)
-        {
-            var currentUser = await _userManager.GetUserAsync(User);
-
-            if (currentUser.Email != "admin@gmail.com")
-                return RedirectToAction("Users");
-
-            var user = await _userManager.FindByIdAsync(userId);
-
-            if (user != null)
-            {
-                await _userManager.RemoveFromRoleAsync(user, "Admin");
-            }
-
-            return RedirectToAction("Users");
-        }
+        
 
         // =============================
         // CANCELLATION APPROVAL (CALL SSL API)

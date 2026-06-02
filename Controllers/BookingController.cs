@@ -49,7 +49,9 @@ public class BookingController : Controller
         return View(selectedSlots);
     }
 
-
+    // =========================
+    // CANCELLATION EMAIL
+    // =========================
     private async Task SendCancellationEmail(Booking booking)
     {
         var user = _context.Users.FirstOrDefault(u => u.Id == booking.UserId);
@@ -121,7 +123,9 @@ public class BookingController : Controller
         return RedirectToAction("MyBookings", "Account");
     }
 
-    // Calculate Refund Amount
+    // =========================
+    // CALCULATE REFUND AMOUNT
+    // =========================
     private decimal CalculateRefund(decimal totalAmount, DateTime startTime, DateTime requestTime)
     {
         var now = requestTime;

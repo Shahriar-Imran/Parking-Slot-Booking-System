@@ -141,7 +141,7 @@ document.addEventListener("click", async function (e) {
 
 
 // ============================
-// CALCULATE TOTAL
+// CALCULATE TOTAL AMOUNT
 // ============================
 
 function calculateTotal() {

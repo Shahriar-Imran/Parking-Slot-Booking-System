@@ -150,7 +150,7 @@ namespace ParkingSystem.Controllers
         }
 
         // =========================
-        // View Profile
+        // VIEW PROFILE
         // =========================
 
         public async Task<IActionResult> Profile()
@@ -160,7 +160,7 @@ namespace ParkingSystem.Controllers
         }
 
         // =========================
-        // Edit Profile View
+        // EDIT PROFILE VIEW
         // =========================
 
         public async Task<IActionResult> EditProfile()
@@ -170,7 +170,7 @@ namespace ParkingSystem.Controllers
         }
 
         // =========================
-        // Edit Profile logic
+        // EDIT PROFILE LOGIC
         // =========================
 
         [HttpPost]
@@ -218,7 +218,7 @@ namespace ParkingSystem.Controllers
 
 
         // =========================
-        // Calculate Refund Logic
+        // CALCULATE REFUND FUNCTION
         // =========================
         private decimal CalculateRefund(decimal totalAmount, DateTime startTime)
         {
@@ -241,7 +241,7 @@ namespace ParkingSystem.Controllers
         }
 
         // =========================
-        // User Booking history
+        // USER BOOKING HISTORY
         // =========================
         public async Task<IActionResult> MyBookings()
         {
@@ -283,7 +283,7 @@ namespace ParkingSystem.Controllers
         }
 
         // =========================
-        // Forgot Password View
+        // FORGOT PASSWORD VIEW
         // =========================
         public IActionResult ForgotPassword()
         {
@@ -291,7 +291,7 @@ namespace ParkingSystem.Controllers
         }
 
         // =========================
-        // Forgot Password Logic
+        // POST: FORGOT PASSWORD
         // =========================
         [HttpPost]
         public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel model)
@@ -359,7 +359,7 @@ namespace ParkingSystem.Controllers
 
 
         // ====================================
-        // Forgot Password Confirmation View
+        // FORGOT PASSWORD CONFIRMATION VIEW
         // ====================================
         public IActionResult ForgotPasswordConfirmation()
         {
@@ -367,7 +367,7 @@ namespace ParkingSystem.Controllers
         }
 
         // =========================
-        // Reset Password view
+        // RESET PASSWORD VIEW
         // =========================
         public IActionResult ResetPassword(string token, string email)
         {
@@ -382,7 +382,7 @@ namespace ParkingSystem.Controllers
         }
 
         // =========================
-        // Reset Password logic
+        // POST: RESET PASSWORD
         // =========================
         [HttpPost]
         public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
@@ -409,7 +409,7 @@ namespace ParkingSystem.Controllers
         }
 
         // =========================
-        // Reset Password Confirmation View
+        // RESET PASSWORD CONFIRMATION VIEW
         // =========================
         public IActionResult ResetPasswordConfirmation()
         {

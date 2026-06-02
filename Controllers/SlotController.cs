@@ -25,7 +25,7 @@ namespace ParkingSystem.Controllers
         }
 
         // =========================
-        // GET: Availability Page
+        // GET: AVAILABILITY PAGE
         // =========================
         public IActionResult Availability()
         {
@@ -41,7 +41,7 @@ namespace ParkingSystem.Controllers
 
 
         // =========================
-        // POST: Search Availability
+        // POST: SEARCH AVAILABILITY
         // =========================
         [HttpPost]
         public async Task<IActionResult> Availability(SlotAvailabilityViewModel model)
