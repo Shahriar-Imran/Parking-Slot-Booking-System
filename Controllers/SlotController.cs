@@ -100,6 +100,16 @@ namespace ParkingSystem.Controllers
 
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
+            var bookedToday = 0;
+            if (!string.IsNullOrEmpty(userId))
+            {
+                bookedToday = _context.BookingSlots
+                    .Count(bs => bs.Booking.UserId == userId 
+                                 && !bs.Booking.IsCancelled 
+                                 && bs.Booking.StartTime.Date == model.Date.Date);
+            }
+            ViewBag.BookedToday = bookedToday;
+
             var lockedIds = _context.SlotLocks
                 .Where(l => l.ExpireTime > now
                     && l.UserId != userId   
@@ -157,6 +167,24 @@ namespace ParkingSystem.Controllers
             start = start.AddSeconds(-start.Second).AddMilliseconds(-start.Millisecond);
             end = end.AddSeconds(-end.Second).AddMilliseconds(-end.Millisecond);
 
+            // Daily limit check
+            var targetDate = start.Date;
+            var bookedCount = await _context.BookingSlots
+                .CountAsync(bs => bs.Booking.UserId == userId 
+                             && !bs.Booking.IsCancelled 
+                             && bs.Booking.StartTime.Date == targetDate);
+
+            var activeLocksCount = await _context.SlotLocks
+                .CountAsync(l => l.UserId == userId 
+                             && l.ExpireTime > now 
+                             && l.StartTime.Date == targetDate 
+                             && l.SlotId != model.SlotId);
+
+            if (bookedCount + activeLocksCount >= 5)
+            {
+                return BadRequest($"Limit Exceeded: You cannot lock/book more than 5 slots per day. You have already booked {bookedCount} slots and locked {activeLocksCount} slots for this day.");
+            }
+
             var slot = _context.ParkingSlots
                 .Include(s => s.ParkingArea)
                 .First(s => s.SlotId == model.SlotId);
@@ -201,6 +229,58 @@ namespace ParkingSystem.Controllers
                         userId = userId,
                         area = areaKey
                     });
+
+                    return Ok();
+                }
+                catch
+                {
+                    await transaction.RollbackAsync();
+                    return BadRequest();
+                }
+            }
+        }
+
+        // =========================
+        // UNLOCK SLOT
+        // =========================
+        [Authorize]
+        [HttpPost]
+        public async Task<IActionResult> UnlockSlot([FromBody] LockRequest model)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var now = DateTime.Now;
+
+            using (var transaction = await _context.Database.BeginTransactionAsync())
+            {
+                try
+                {
+                    var lockItem = await _context.SlotLocks
+                        .FirstOrDefaultAsync(l => l.SlotId == model.SlotId && l.UserId == userId);
+
+                    if (lockItem != null)
+                    {
+                        _context.SlotLocks.Remove(lockItem);
+                        await _context.SaveChangesAsync();
+                        await transaction.CommitAsync();
+
+                        var slot = _context.ParkingSlots
+                            .Include(s => s.ParkingArea)
+                            .First(s => s.SlotId == model.SlotId);
+
+                        var areaKey = $"{slot.ParkingArea.BlockNumber}-{slot.ParkingArea.VehicleType}";
+
+                        await _hub.Clients.All.SendAsync("ReceiveSlotUpdate", new
+                        {
+                            slotId = model.SlotId,
+                            status = "available",
+                            userId = userId,
+                            area = areaKey
+                        });
+                    }
+                    else
+                    {
+                        await transaction.CommitAsync();
+                    }
 
                     return Ok();
                 }

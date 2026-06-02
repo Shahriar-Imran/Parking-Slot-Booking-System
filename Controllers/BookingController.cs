@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using ParkingSystem.Data;
 using ParkingSystem.Models;
 using Microsoft.EntityFrameworkCore;
@@ -34,6 +34,22 @@ public class BookingController : Controller
         int durationInt = int.Parse(duration);
 
         var slotIds = slots.Split(',').Select(int.Parse).ToList();
+
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!string.IsNullOrEmpty(userId))
+        {
+            var targetDate = date.Date;
+            var bookedCount = _context.BookingSlots
+                .Count(bs => bs.Booking.UserId == userId 
+                             && !bs.Booking.IsCancelled 
+                             && bs.Booking.StartTime.Date == targetDate);
+
+            if (bookedCount + slotIds.Count > 5)
+            {
+                ViewBag.Error = $"❌ Limit Exceeded: You cannot book more than 5 slots per day. You have already booked {bookedCount} slots for this day.";
+                return View("Cancelled");
+            }
+        }
 
         var selectedSlots = _context.ParkingSlots
             .Include(s => s.ParkingArea)

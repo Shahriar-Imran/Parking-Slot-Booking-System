@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
@@ -49,6 +49,18 @@ public class PaymentController : Controller
 
         start = start.AddSeconds(-start.Second).AddMilliseconds(-start.Millisecond);
         end = end.AddSeconds(-end.Second).AddMilliseconds(-end.Millisecond);
+
+        // Daily limit check
+        var bookedSlotsCount = _context.BookingSlots
+            .Count(bs => bs.Booking.UserId == userId 
+                         && !bs.Booking.IsCancelled 
+                         && bs.Booking.StartTime.Date == start.Date);
+
+        if (bookedSlotsCount + slotIds.Count > 5)
+        {
+            ViewBag.Error = $"❌ Limit Exceeded: You cannot book more than 5 slots per day. You have already booked {bookedSlotsCount} slots for this day.";
+            return View("SlotBooked");
+        }
 
         var validLock = _context.SlotLocks
             .Where(l => slotIds.Contains(l.SlotId)
@@ -171,6 +183,18 @@ public class PaymentController : Controller
             if (conflictExists)
             {
                 ViewBag.Error = "❌ Slot already booked. Payment failed.";
+                return View("SlotBooked");
+            }
+
+            // 🔴 HARD CHECK (Daily limit check)
+            var dailyBookedSlotsCount = _context.BookingSlots
+                .Count(bs => bs.Booking.UserId == temp.UserId
+                             && !bs.Booking.IsCancelled
+                             && bs.Booking.StartTime.Date == start.Date);
+
+            if (dailyBookedSlotsCount + slotIds.Count > 5)
+            {
+                ViewBag.Error = $"❌ Limit Exceeded: You cannot book more than 5 slots per day. You already have {dailyBookedSlotsCount} slot bookings for this day.";
                 return View("SlotBooked");
             }
 

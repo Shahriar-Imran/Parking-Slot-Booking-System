@@ -5,7 +5,7 @@
     .timer-text { color: #8e959b; }
 </style>
 
-<div id="authData" data-auth="@(User.Identity.IsAuthenticated.ToString().ToLower())" data-userid="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
+<div id="authData" data-auth="@(User.Identity.IsAuthenticated.ToString().ToLower())" data-userid="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value" data-booked-today="@(ViewBag.BookedToday ?? 0)">
 
     <div class="container mt-5">
 

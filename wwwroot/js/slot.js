@@ -98,11 +98,46 @@ document.addEventListener("click", async function (e) {
     // UNSELECT
     if (selected.find(x => x.id == id)) {
 
+        const date = document.getElementById("dateInput").value;
+        const duration = document.getElementById("durationInput").value;
+
+        const response = await fetch('/Slot/UnlockSlot', {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                slotId: parseInt(id),
+                startTime: date,
+                duration: parseInt(duration)
+            })
+        });
+
+        if (!response.ok) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Unlock Failed',
+                text: 'Could not unlock slot on server. Please try again.',
+                confirmButtonColor: '#ff007f'
+            });
+            return;
+        }
+
         selected = selected.filter(x => x.id != id);
         btn.classList.remove("selected-slot");
         updateCount(area, +1);
         
     } else {
+
+        const bookedToday = parseInt(auth.getAttribute("data-booked-today") || "0");
+        if (selected.length + 1 + bookedToday > 5) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Limit Exceeded',
+                text: `Maximum 5 slots allowed per day! You have already booked ${bookedToday} slots for this day.`,
+                confirmButtonColor: '#ff007f'
+            });
+            return;
+        }
 
         const date = document.getElementById("dateInput").value;
         const duration = document.getElementById("durationInput").value;
@@ -118,24 +153,23 @@ document.addEventListener("click", async function (e) {
             })
         });
 
+        if (!response.ok) {
+            const errorText = await response.text();
+            Swal.fire({
+                icon: 'error',
+                title: 'Selection Failed',
+                text: errorText || 'Slot already selected by another user or limit exceeded!',
+                confirmButtonColor: '#ff007f'
+            });
+            return;
+        }
+
         selected.push({ id: id, rate: rate });
         btn.classList.add("selected-slot");
-        const area = btn.dataset.area;
         updateCount(area, -1);
     }
 
     document.getElementById("countDisplay").innerText = selected.length;
-
-    if (selected.length > 5) {
-        Swal.fire({
-            icon: 'error',
-            title: 'Limit Exceeded',
-            text: 'Maximum 5 slots allowed!',
-            confirmButtonColor: '#ff007f'
-        }).then(() => location.reload());
-        return;
-    }
-
     calculateTotal();
 });
 

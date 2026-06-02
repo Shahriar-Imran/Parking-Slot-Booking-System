@@ -75,6 +75,7 @@ wwwroot\images\payment.png
 wwwroot\images\truck.png
 wwwroot\images\users\9901e215-c662-42c5-97a4-ef22363f3731.jpeg
 wwwroot\images\users\b55954c8-0bef-400e-a4ea-16b54ccfd1a1.jpg
+wwwroot\images\users\ddd1aae1-a0fc-4898-907f-e5f58a841e2f.jpg
 wwwroot\js\site.js
 wwwroot\js\slot.js
 wwwroot\lib\bootstrap\dist\css\bootstrap.css

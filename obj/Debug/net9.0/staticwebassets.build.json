@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "9HrrzcTmgmbbcXH6+0QBaBMO0wS3KPkkFqEla/3bUK4=",
+  "Hash": "ELA1otL1MXTvCV5JGB/S2OR4WVLF3ieq5JtBruKtE+w=",
   "Source": "ParkingSystem",
   "BasePath": "_content/ParkingSystem",
   "Mode": "Default",
@@ -1025,12 +1025,12 @@
       "OriginalItemSpec": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
     },
     {
-      "Identity": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\obj\\Debug\\net9.0\\compressed\\w7f49d60d8-l2tnand78c.gz",
+      "Identity": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\obj\\Debug\\net9.0\\compressed\\w7f49d60d8-a6ng1rxdx9.gz",
       "SourceId": "ParkingSystem",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\obj\\Debug\\net9.0\\compressed\\",
       "BasePath": "_content/ParkingSystem",
-      "RelativePath": "js/slot#[.{fingerprint=l2tnand78c}]?.js.gz",
+      "RelativePath": "js/slot#[.{fingerprint=a6ng1rxdx9}]?.js.gz",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Alternative",
@@ -1039,8 +1039,8 @@
       "RelatedAsset": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\wwwroot\\js\\slot.js",
       "AssetTraitName": "Content-Encoding",
       "AssetTraitValue": "gzip",
-      "Fingerprint": "zra9fl262w",
-      "Integrity": "zyE8kdGFHa5B0R8gtfyH5/YlLi48JcIk/AhukDIjRhY=",
+      "Fingerprint": "yac9ukm1y9",
+      "Integrity": "dgu01ntvvuDLhohJ2SXHBEAschYsmpgxXWdAYatT1Y0=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\wwwroot\\js\\slot.js"
@@ -1718,6 +1718,27 @@
       "OriginalItemSpec": "wwwroot\\images\\users\\b55954c8-0bef-400e-a4ea-16b54ccfd1a1.jpg"
     },
     {
+      "Identity": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\wwwroot\\images\\users\\ddd1aae1-a0fc-4898-907f-e5f58a841e2f.jpg",
+      "SourceId": "ParkingSystem",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\wwwroot\\",
+      "BasePath": "_content/ParkingSystem",
+      "RelativePath": "images/users/ddd1aae1-a0fc-4898-907f-e5f58a841e2f#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "75bte0gew6",
+      "Integrity": "qyt8J0tpAx08P9prB15suZlQ+F18XVFNiipkrPGKYtg=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\images\\users\\ddd1aae1-a0fc-4898-907f-e5f58a841e2f.jpg"
+    },
+    {
       "Identity": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\wwwroot\\js\\site.js",
       "SourceId": "ParkingSystem",
       "SourceType": "Discovered",
@@ -1753,8 +1774,8 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "l2tnand78c",
-      "Integrity": "E3dKY3d2MSiBzhsMvN5gLMN8bnGA+EbbDARwxRJtMKk=",
+      "Fingerprint": "a6ng1rxdx9",
+      "Integrity": "runb4wvDi+3pIFlk3eRkhi44ZDYldg0kQuM1vOu96sY=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\js\\slot.js"
@@ -4602,6 +4623,88 @@
       ]
     },
     {
+      "Route": "images/users/ddd1aae1-a0fc-4898-907f-e5f58a841e2f.75bte0gew6.jpg",
+      "AssetFile": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\wwwroot\\images\\users\\ddd1aae1-a0fc-4898-907f-e5f58a841e2f.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "758583"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"qyt8J0tpAx08P9prB15suZlQ+F18XVFNiipkrPGKYtg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 02 Jun 2026 05:36:03 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "75bte0gew6"
+        },
+        {
+          "Name": "label",
+          "Value": "images/users/ddd1aae1-a0fc-4898-907f-e5f58a841e2f.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-qyt8J0tpAx08P9prB15suZlQ+F18XVFNiipkrPGKYtg="
+        }
+      ]
+    },
+    {
+      "Route": "images/users/ddd1aae1-a0fc-4898-907f-e5f58a841e2f.jpg",
+      "AssetFile": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\wwwroot\\images\\users\\ddd1aae1-a0fc-4898-907f-e5f58a841e2f.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "758583"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"qyt8J0tpAx08P9prB15suZlQ+F18XVFNiipkrPGKYtg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 02 Jun 2026 05:36:03 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-qyt8J0tpAx08P9prB15suZlQ+F18XVFNiipkrPGKYtg="
+        }
+      ]
+    },
+    {
       "Route": "js/site.js",
       "AssetFile": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\obj\\Debug\\net9.0\\compressed\\mcjo2tamzb-xtxxf3hu2r.gz",
       "Selectors": [
@@ -4900,13 +5003,13 @@
       ]
     },
     {
-      "Route": "js/slot.js",
-      "AssetFile": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\obj\\Debug\\net9.0\\compressed\\w7f49d60d8-l2tnand78c.gz",
+      "Route": "js/slot.a6ng1rxdx9.js",
+      "AssetFile": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\obj\\Debug\\net9.0\\compressed\\w7f49d60d8-a6ng1rxdx9.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
           "Value": "gzip",
-          "Quality": "0.000435350457"
+          "Quality": "0.000402900886"
         }
       ],
       "ResponseHeaders": [
@@ -4916,19 +5019,19 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "2296"
+          "Value": "2481"
         },
         {
           "Name": "ETag",
-          "Value": "\"zyE8kdGFHa5B0R8gtfyH5/YlLi48JcIk/AhukDIjRhY=\""
+          "Value": "\"dgu01ntvvuDLhohJ2SXHBEAschYsmpgxXWdAYatT1Y0=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sat, 16 May 2026 08:13:04 GMT"
+          "Value": "Tue, 02 Jun 2026 17:51:00 GMT"
         },
         {
           "Name": "Cache-Control",
-          "Value": "no-cache"
+          "Value": "max-age=31536000, immutable"
         },
         {
           "Name": "Content-Encoding",
@@ -4944,18 +5047,26 @@
         },
         {
           "Name": "ETag",
-          "Value": "W/\"E3dKY3d2MSiBzhsMvN5gLMN8bnGA+EbbDARwxRJtMKk=\""
+          "Value": "W/\"runb4wvDi+3pIFlk3eRkhi44ZDYldg0kQuM1vOu96sY=\""
         }
       ],
       "EndpointProperties": [
         {
+          "Name": "fingerprint",
+          "Value": "a6ng1rxdx9"
+        },
+        {
+          "Name": "label",
+          "Value": "js/slot.js"
+        },
+        {
           "Name": "integrity",
-          "Value": "sha256-E3dKY3d2MSiBzhsMvN5gLMN8bnGA+EbbDARwxRJtMKk="
+          "Value": "sha256-runb4wvDi+3pIFlk3eRkhi44ZDYldg0kQuM1vOu96sY="
         }
       ]
     },
     {
-      "Route": "js/slot.js",
+      "Route": "js/slot.a6ng1rxdx9.js",
       "AssetFile": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\wwwroot\\js\\slot.js",
       "Selectors": [],
       "ResponseHeaders": [
@@ -4965,7 +5076,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "7157"
+          "Value": "8495"
         },
         {
           "Name": "Content-Type",
@@ -4973,121 +5084,21 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"E3dKY3d2MSiBzhsMvN5gLMN8bnGA+EbbDARwxRJtMKk=\""
+          "Value": "\"runb4wvDi+3pIFlk3eRkhi44ZDYldg0kQuM1vOu96sY=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sat, 16 May 2026 08:13:04 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-E3dKY3d2MSiBzhsMvN5gLMN8bnGA+EbbDARwxRJtMKk="
-        }
-      ]
-    },
-    {
-      "Route": "js/slot.js.gz",
-      "AssetFile": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\obj\\Debug\\net9.0\\compressed\\w7f49d60d8-l2tnand78c.gz",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "2296"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/javascript"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"zyE8kdGFHa5B0R8gtfyH5/YlLi48JcIk/AhukDIjRhY=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Sat, 16 May 2026 08:13:04 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-zyE8kdGFHa5B0R8gtfyH5/YlLi48JcIk/AhukDIjRhY="
-        }
-      ]
-    },
-    {
-      "Route": "js/slot.l2tnand78c.js",
-      "AssetFile": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\obj\\Debug\\net9.0\\compressed\\w7f49d60d8-l2tnand78c.gz",
-      "Selectors": [
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip",
-          "Quality": "0.000435350457"
-        }
-      ],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "2296"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"zyE8kdGFHa5B0R8gtfyH5/YlLi48JcIk/AhukDIjRhY=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Sat, 16 May 2026 08:13:04 GMT"
+          "Value": "Tue, 02 Jun 2026 17:51:00 GMT"
         },
         {
           "Name": "Cache-Control",
           "Value": "max-age=31536000, immutable"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/javascript"
-        },
-        {
-          "Name": "ETag",
-          "Value": "W/\"E3dKY3d2MSiBzhsMvN5gLMN8bnGA+EbbDARwxRJtMKk=\""
         }
       ],
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "l2tnand78c"
+          "Value": "a6ng1rxdx9"
         },
         {
           "Name": "label",
@@ -5095,13 +5106,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-E3dKY3d2MSiBzhsMvN5gLMN8bnGA+EbbDARwxRJtMKk="
+          "Value": "sha256-runb4wvDi+3pIFlk3eRkhi44ZDYldg0kQuM1vOu96sY="
         }
       ]
     },
     {
-      "Route": "js/slot.l2tnand78c.js",
-      "AssetFile": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\wwwroot\\js\\slot.js",
+      "Route": "js/slot.a6ng1rxdx9.js.gz",
+      "AssetFile": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\obj\\Debug\\net9.0\\compressed\\w7f49d60d8-a6ng1rxdx9.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -5110,7 +5121,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "7157"
+          "Value": "2481"
         },
         {
           "Name": "Content-Type",
@@ -5118,56 +5129,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"E3dKY3d2MSiBzhsMvN5gLMN8bnGA+EbbDARwxRJtMKk=\""
+          "Value": "\"dgu01ntvvuDLhohJ2SXHBEAschYsmpgxXWdAYatT1Y0=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sat, 16 May 2026 08:13:04 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "fingerprint",
-          "Value": "l2tnand78c"
-        },
-        {
-          "Name": "label",
-          "Value": "js/slot.js"
-        },
-        {
-          "Name": "integrity",
-          "Value": "sha256-E3dKY3d2MSiBzhsMvN5gLMN8bnGA+EbbDARwxRJtMKk="
-        }
-      ]
-    },
-    {
-      "Route": "js/slot.l2tnand78c.js.gz",
-      "AssetFile": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\obj\\Debug\\net9.0\\compressed\\w7f49d60d8-l2tnand78c.gz",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "2296"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/javascript"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"zyE8kdGFHa5B0R8gtfyH5/YlLi48JcIk/AhukDIjRhY=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Sat, 16 May 2026 08:13:04 GMT"
+          "Value": "Tue, 02 Jun 2026 17:51:00 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -5185,7 +5151,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "l2tnand78c"
+          "Value": "a6ng1rxdx9"
         },
         {
           "Name": "label",
@@ -5193,7 +5159,144 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-zyE8kdGFHa5B0R8gtfyH5/YlLi48JcIk/AhukDIjRhY="
+          "Value": "sha256-dgu01ntvvuDLhohJ2SXHBEAschYsmpgxXWdAYatT1Y0="
+        }
+      ]
+    },
+    {
+      "Route": "js/slot.js",
+      "AssetFile": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\obj\\Debug\\net9.0\\compressed\\w7f49d60d8-a6ng1rxdx9.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.000402900886"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2481"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"dgu01ntvvuDLhohJ2SXHBEAschYsmpgxXWdAYatT1Y0=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 02 Jun 2026 17:51:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"runb4wvDi+3pIFlk3eRkhi44ZDYldg0kQuM1vOu96sY=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-runb4wvDi+3pIFlk3eRkhi44ZDYldg0kQuM1vOu96sY="
+        }
+      ]
+    },
+    {
+      "Route": "js/slot.js",
+      "AssetFile": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\wwwroot\\js\\slot.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "8495"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"runb4wvDi+3pIFlk3eRkhi44ZDYldg0kQuM1vOu96sY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 02 Jun 2026 17:51:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-runb4wvDi+3pIFlk3eRkhi44ZDYldg0kQuM1vOu96sY="
+        }
+      ]
+    },
+    {
+      "Route": "js/slot.js.gz",
+      "AssetFile": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\obj\\Debug\\net9.0\\compressed\\w7f49d60d8-a6ng1rxdx9.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2481"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"dgu01ntvvuDLhohJ2SXHBEAschYsmpgxXWdAYatT1Y0=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 02 Jun 2026 17:51:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-dgu01ntvvuDLhohJ2SXHBEAschYsmpgxXWdAYatT1Y0="
         }
       ]
     },

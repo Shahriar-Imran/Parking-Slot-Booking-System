@@ -61,6 +61,10 @@
       "PackagePath": "staticwebassets\\images\\users\\b55954c8-0bef-400e-a4ea-16b54ccfd1a1.jpg"
     },
     {
+      "Id": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\wwwroot\\images\\users\\ddd1aae1-a0fc-4898-907f-e5f58a841e2f.jpg",
+      "PackagePath": "staticwebassets\\images\\users\\ddd1aae1-a0fc-4898-907f-e5f58a841e2f.jpg"
+    },
+    {
       "Id": "C:\\Users\\shahr\\OneDrive\\Desktop\\Practicum Project\\ParkingSystem\\ParkingSystem\\wwwroot\\js\\site.js",
       "PackagePath": "staticwebassets\\js\\site.js"
     },
