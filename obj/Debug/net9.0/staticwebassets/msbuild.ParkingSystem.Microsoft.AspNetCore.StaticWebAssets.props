@@ -300,8 +300,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>a6ng1rxdx9</Fingerprint>
-      <Integrity>runb4wvDi+3pIFlk3eRkhi44ZDYldg0kQuM1vOu96sY=</Integrity>
+      <Fingerprint>3dxwk449i6</Fingerprint>
+      <Integrity>GesGFnxXwy/lUxDSyX88HvGRqBBcB0ZZHT4GmGOUpGM=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\slot.js'))</OriginalItemSpec>

@@ -124,7 +124,7 @@ document.addEventListener("click", async function (e) {
 
         selected = selected.filter(x => x.id != id);
         btn.classList.remove("selected-slot");
-        updateCount(area, +1);
+        //updateCount(area, +1);
         
     } else {
 
@@ -194,7 +194,7 @@ function calculateTotal() {
 
 
 // ============================
-// BOOK BUTTON
+// CONTINUE BOOKING BUTTON
 // ============================
 
 function bookSlots() {
@@ -220,11 +220,34 @@ function bookSlots() {
         `/Booking/Checkout?slots=${ids}&duration=${duration}&date=${encodeURIComponent(date)}`;
 }
 
+let localRemainingSeconds = 0;
+function updateGlobalTimerUI(seconds) {
+    const display = document.getElementById("globalCountdown");
+    if (!display) return;
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    display.innerText = `${mins}:${secs.toString().padStart(2, '0')}`;
+}
+
 //Set Intervals 
 setInterval(async () => {
 
     const auth = document.getElementById("authData");
     if (!auth || auth.getAttribute("data-auth") !== "true") return;
+
+    //GLOBAL COUNTDOWN FOR ALL SELECTED SLOTS
+    if (selected.length > 0) {
+        const alertEl = document.getElementById("lockTimerAlert");
+        if (alertEl) alertEl.classList.remove("d-none");
+        if (localRemainingSeconds > 0) {
+            localRemainingSeconds--;
+            updateGlobalTimerUI(localRemainingSeconds);
+        }
+    } else {
+        const alertEl = document.getElementById("lockTimerAlert");
+        if (alertEl) alertEl.classList.add("d-none");
+        localRemainingSeconds = 0;
+    }
 
     try {
         // 🔥 CHECK LOCK STATUS FROM SERVER
@@ -243,6 +266,12 @@ setInterval(async () => {
                 location.reload();
             });
             return;
+        }
+
+        // Sync local timer with server lock remaining seconds
+        if (data.active && selected.length > 0) {
+            localRemainingSeconds = data.remainingSeconds;
+            updateGlobalTimerUI(localRemainingSeconds);
         }
 
     } catch (err) {

@@ -8,6 +8,14 @@
             <h2 class="fw-bold" style="color: var(--primary-color);">Booking Confirmation</h2>
             <p class="text-muted">Review your selected slots before proceeding to payment.</p>
         </div>
+        <!-- LOCK TIMER ALERT -->
+        <!--
+        <div id="checkoutTimerAlert" class="alert alert-warning text-center fw-bold shadow-sm mb-4" style="border-radius: 12px; background: linear-gradient(135deg, #fff3cd, #ffeeba); border: 1px solid #ffeeba;">
+            <span style="color: #856404;">
+                <i class="fas fa-hourglass-half me-2"></i> Please complete your payment within <span id="checkoutCountdown" class="fs-5 fw-extrabold text-danger">00:00</span> minutes!
+            </span>
+        </div>
+        -->
 
         <div class="table-responsive mb-4">
             <table class="table table-hover align-middle mb-0">
@@ -68,3 +76,43 @@
 
     </div>
 </div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        let remainingSeconds = @(ViewBag.RemainingSeconds ?? 0);
+        const timerDisplay = document.getElementById("checkoutCountdown");
+        const timerAlert = document.getElementById("checkoutTimerAlert");
+        if (remainingSeconds <= 0) {
+            showExpiredAlert();
+            return;
+        }
+        function updateTimerDisplay() {
+            const mins = Math.floor(remainingSeconds / 60);
+            const secs = Math.floor(remainingSeconds % 60);
+            if (timerDisplay) {
+                timerDisplay.innerText = `${mins}:${secs.toString().padStart(2, '0')}`;
+            }
+        }
+        updateTimerDisplay();
+        const interval = setInterval(function () {
+            remainingSeconds--;
+            if (remainingSeconds <= 0) {
+                clearInterval(interval);
+                showExpiredAlert();
+            } else {
+                updateTimerDisplay();
+            }
+        }, 1000);
+        function showExpiredAlert() {
+            if (timerDisplay) timerDisplay.innerText = "00:00";
+            if (timerAlert) {
+                timerAlert.className = "alert alert-danger text-center fw-bold shadow-sm mb-4 animate__animated animate__shakeX";
+                timerAlert.innerHTML = '<span class="text-danger"><i class="fas fa-exclamation-triangle me-2"></i> Your slot hold has expired! Redirecting to slot selection...</span>';
+            }
+            setTimeout(function () {
+                window.location.href = "/Slot/Availability";
+            }, 3000);
+        }
+    });
+</script>
+

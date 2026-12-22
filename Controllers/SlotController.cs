@@ -295,17 +295,40 @@ namespace ParkingSystem.Controllers
         // =========================
         // CHECK MY LOCKS
         // =========================
+        //[HttpGet]
+        //public IActionResult CheckMyLocks()
+        //{
+        //    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        //    var now = DateTime.Now;
+
+        //    var hasActiveLocks = _context.SlotLocks
+        //        .Any(l => l.UserId == userId && l.ExpireTime > now);
+
+        //    return Json(new { active = hasActiveLocks });
+        //}
         [HttpGet]
         public IActionResult CheckMyLocks()
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
             var now = DateTime.Now;
-
-            var hasActiveLocks = _context.SlotLocks
-                .Any(l => l.UserId == userId && l.ExpireTime > now);
-
-            return Json(new { active = hasActiveLocks });
+            // Retrieve all active locks belonging to the current user
+            var activeLocks = _context.SlotLocks
+                .Where(l => l.UserId == userId && l.ExpireTime > now)
+                .ToList();
+            var hasActiveLocks = activeLocks.Any();
+            double remainingSeconds = 0;
+            if (hasActiveLocks)
+            {
+                // Find the earliest expiring lock (which serves as the bottleneck)
+                var minExpireTime = activeLocks.Min(l => l.ExpireTime);
+                remainingSeconds = (minExpireTime - now).TotalSeconds;
+            }
+            return Json(new
+            {
+                active = hasActiveLocks,
+                remainingSeconds = remainingSeconds > 0 ? Math.Floor(remainingSeconds) : 0
+            });
         }
     }
 }

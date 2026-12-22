@@ -60,7 +60,23 @@ public class BookingController : Controller
 
         ViewBag.Total = total;
         ViewBag.Duration = durationInt;
-        
+
+
+        //COUNTDOWN TIMER
+        double remainingSeconds = 0;
+        if (!string.IsNullOrEmpty(userId))
+        {
+            var now = DateTime.Now;
+            var userLocks = _context.SlotLocks
+                .Where(l => l.UserId == userId && l.ExpireTime > now && slotIds.Contains(l.SlotId))
+                .ToList();
+            if (userLocks.Any())
+            {
+                var minExpireTime = userLocks.Min(l => l.ExpireTime);
+                remainingSeconds = (minExpireTime - now).TotalSeconds;
+            }
+        }
+        ViewBag.RemainingSeconds = remainingSeconds > 0 ? Math.Floor(remainingSeconds) : 0;
 
         return View(selectedSlots);
     }
